@@ -1,0 +1,34 @@
+# Konfiguration für den BTC-Paper-Trading-Bot (nur Spielgeld!)
+# Änderungen hier wirken beim nächsten Start des Bots.
+
+[market]
+# Bevorzugtes Handelspaar. Ist es bei Kraken nicht verfügbar,
+# wird automatisch das Ausweichpaar verwendet.
+pair = "XBTCHF"
+fallback_pair = "XBTUSD"
+# Kerzen-Intervall in Minuten (Kraken erlaubt: 1, 5, 15, 30, 60, 240, 1440, 10080, 21600)
+interval_minutes = 240
+
+[strategy]
+# Kreuzung gleitender Durchschnitte (SMA)
+fast_period = 20
+slow_period = 50
+
+[account]
+# Virtuelles Startkapital in der Quote-Währung (CHF bzw. USD beim Ausweichpaar)
+starting_capital = 1000.0
+# Anteil des verfügbaren Geldes, der pro Kauf eingesetzt wird (1.0 = 100 %)
+trade_fraction = 1.0
+
+[costs]
+# Kraken-Gebühr pro Trade in Prozent (Taker-Gebühr in der untersten Stufe ca. 0.26 %)
+fee_percent = 0.26
+# Simulierte Slippage in Prozent: Käufe werden teurer, Verkäufe billiger ausgeführt
+slippage_percent = 0.05
+
+[bot]
+# Wie oft im Dauerbetrieb (Befehl "loop") neue Kurse geprüft werden, in Sekunden
+poll_seconds = 300
+# Dateien für den Kontostand und das Trade-Protokoll
+state_file = "data/state.json"
+trade_log = "data/trades.csv"
