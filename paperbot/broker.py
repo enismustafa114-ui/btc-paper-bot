@@ -80,6 +80,8 @@ class PaperBroker:
         fee = notional * self.fee_rate
         qty = notional / fill
         acc.cash -= notional + fee
+        if abs(acc.cash) < 1e-9:  # Rundungsreste (z. B. -0.0000000001) entfernen
+            acc.cash = 0.0
         acc.btc += qty
         acc.total_fees += fee
         trade = Trade(time, "BUY", price, fill, qty, notional, fee, acc.cash, acc.btc)
